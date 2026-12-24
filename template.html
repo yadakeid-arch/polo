@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja"><!--
+騎手の元素材: Microsoft Rocketbox Avatar Library
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+馬と馬具の元素材: "Horse Rigged All Gaits" by fdoss001 (BlendSwap 28627, CC0 1.0)
+--><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ポロ・チャッカー</title>
+<meta name="claude:search" content="馬に乗って球を打つ、一人用の3Dポロゲーム。キーボードで馬を操り、マウスの動きでマレットを振る。4対4でNPCと1チャッカーを戦う試合と、ルームコードで集まる2人の通信対戦、打球の練習、ルールを知らない人向けのチュートリアルがある。英語: polo horse riding browser game.">
+<style>
+:root{--ink:#14233a;--paper:#f2ede1;--red:#a3231d;--gold:#ffd76a}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#20301a;color:#fff;font:16px/1.6 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #4d8fe0;outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#20301a;z-index:9}
+.panel{position:fixed;display:none;background:var(--paper);color:var(--ink);z-index:5}.panel.on{display:block}
+#menu{inset:0 auto 0 0;width:min(480px,100%);padding:clamp(20px,4vh,44px) 36px 28px;overflow:auto}
+h1{font:700 clamp(38px,6.6vh,58px)/1.08 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;margin:0 0 8px}h2{font:700 40px/1.15 "Hiragino Mincho ProN","Yu Mincho",serif;margin:0 0 6px}.panel p{margin:0 0 18px}
+.row{display:grid;grid-template-columns:7.2em 1fr;align-items:center;gap:10px;margin:7px 0}.row>span{font-size:15px}.seg{display:flex;border:1.5px solid var(--ink)}.seg button{flex:1 1 auto;white-space:nowrap;border:0;background:none;color:var(--ink);padding:6px 4px;min-height:38px;font-size:14px}.seg button+button{border-left:1.5px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.seg.two{display:grid;grid-template-columns:1fr 1fr}.seg.two button:nth-child(odd){border-left:0}.seg.two button:nth-child(n+3){border-top:1.5px solid var(--ink)}#vs{display:none}[data-mode=vs] #vs{display:block}[data-mode=vs] #go{display:none}#vs p{margin:12px 0 0;font-size:15px}#jo{display:grid;grid-template-columns:1fr auto;gap:6px 8px;margin-top:14px}#jo label{grid-column:1/3;font-size:15px}#code{font:700 22px/1 inherit;font-size:22px;letter-spacing:.2em;padding:9px 12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);width:100%;border-radius:0}#code::placeholder{font-size:15px;font-weight:400;letter-spacing:0}#jn{background:var(--ink);color:var(--paper);border:0;padding:0 24px;font-weight:700;min-height:46px}#verr,#vn{color:var(--red);font-weight:700}#lcode{font-size:72px;font-weight:700;letter-spacing:.14em;line-height:1.15;font-variant-numeric:tabular-nums}button:disabled{opacity:.45;cursor:default}#ls{margin:14px 0 0!important;font-weight:700}input[type=range]{width:100%;accent-color:var(--ink);height:32px;margin:0}.big{display:block;width:100%;background:var(--red);color:#fff;border:0;padding:13px;font-size:20px;font-weight:700;margin:16px 0 6px}.big:hover{background:#8a1a15}.sub{display:block;width:100%;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:9px;margin-top:8px;min-height:44px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;padding:6px 0}dl.k{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-size:15px}dl.k dt{font-weight:700;white-space:nowrap}dl.k dd{margin:0}body[data-mode=practice] .mt,body[data-mode=tutorial] .mt,body[data-mode=tutorial] .as,body:not([data-mode=tutorial]) .tt{display:none}[hidden]{display:none!important}
+#pause,#end,#tend,#lobby{top:50%;left:50%;transform:translate(-50%,-50%);width:min(500px,94vw);max-height:94vh;overflow:auto;padding:28px 32px}#es{font-size:22px;font-weight:700}#ed{margin:0}#ed div{display:flex;justify-content:space-between;border-top:1px solid #14233a44;padding:7px 0}#ed dd{margin:0;font-weight:700}
+#hud{display:none;pointer-events:none;position:fixed;inset:0;text-shadow:0 1px 3px #000c,0 0 14px #0007}.playing #hud{display:block}
+#score{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;text-shadow:none;font-weight:700}#score>*{padding:4px 14px;display:flex;align-items:center;gap:12px;font-size:16px}#score b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}.t0{background:#16407f}.t1{background:#a3231d}#clock{background:var(--paper);color:var(--ink);font-size:22px!important;font-variant-numeric:tabular-nums;min-width:86px;justify-content:center}body[data-mode=practice] .t1,body[data-mode=practice] .n,.drill .t1,.drill .n,.info #ride,.info #map,.info #bm,.info #gm,.info #score{display:none!important}
+#msg{position:absolute;top:19%;left:50%;transform:translateX(-50%);text-align:center;width:min(760px,90vw);opacity:0;transition:opacity .25s}#msg.on{opacity:1}#msg b{display:block;font:700 clamp(30px,5vw,54px)/1.15 "Hiragino Mincho ProN","Yu Mincho",serif}#msg span{font-size:17px}
+#ride{position:absolute;left:24px;bottom:20px;width:190px}#speed{font-size:52px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#ride i{display:block;height:7px;background:#0007;margin-top:8px}#stam{display:block;height:100%;background:#fff}#stam.lo{background:#ff7b5e}#ride small{font-size:13px}#shot{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font-size:26px;font-weight:700;opacity:0}
+#map{position:absolute;right:20px;bottom:20px;width:min(250px,30vw);aspect-ratio:1.86}
+.mk{position:absolute;left:0;top:0;width:0;height:0;font-size:14px;font-weight:700;white-space:nowrap}.mk>s{position:absolute;left:-8px;top:-16px;border:8px solid transparent;border-top:11px solid #fff;border-bottom:0}.mk>span{position:absolute;transform:translate(-50%,-42px)}.mk.off>s{left:-10px;top:-10px;border:10px solid transparent;border-left:16px solid #fff;border-right:0;transform:rotate(var(--r))}#gm{color:var(--gold)}#gm>s{border-top-color:var(--gold)}#gm.off>s{border-left-color:var(--gold);border-top-color:transparent}
+#coach{position:absolute;left:24px;top:20px;width:min(390px,44vw);background:var(--paper);color:var(--ink);padding:14px 20px 12px;text-shadow:none;display:none}#coach.on{display:block}#cn{font-size:14px}#ct{font:700 24px/1.3 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;margin:2px 0 6px}#cd{margin:0;font-size:15px;line-height:1.7}#ck{background:var(--ink);color:var(--paper);font-weight:700;font-size:17px;padding:8px 12px;margin-top:10px}#cb{height:7px;background:#14233a30}#cp{height:100%;background:var(--red);width:0}#cg{font-size:14px;margin-top:8px;text-align:right}.info #coach{top:auto;bottom:28px;left:50%;transform:translateX(-50%);width:min(680px,92vw)}.info #cg{font-weight:700;color:var(--red)}#tl{margin:0;padding:0;list-style:none}#tl li{border-top:1px solid #14233a44;padding:7px 0}.tg>span{background:#14233ad9;padding:1px 9px;text-shadow:none}
+#help{position:absolute;left:24px;top:20px;font-size:14px;line-height:1.75;background:#10180dbb;padding:10px 16px;display:none;text-shadow:none}#help.on{display:block}
+@media(max-width:700px){#menu{padding:20px}.row{grid-template-columns:6em 1fr}#help{top:76px}#speed{font-size:38px}}
+</style></head><body>
+<canvas id="c" tabindex="0"></canvas><div id="load">競技場を準備しています…</div>
+<div id="hud"><div id="score"><div class="t0"><span class="n">ブルー</span><b id="s0">0</b></div><div id="clock">7:00</div><div class="t1"><b id="s1">0</b><span class="n">レッド</span></div></div>
+<div id="msg" role="status"></div><div id="shot"></div><div id="gm" class="mk"><s></s><span>攻めるゴール <span id="gd"></span></span></div><div id="bm" class="mk"><s></s><span id="bd"></span></div>
+<div id="ride"><span id="speed">0</span> km/h<i><span id="stam"></span></i><small>馬の体力</small></div><canvas id="map"></canvas>
+<div id="coach" role="status"><div id="cn"></div><div id="ct"></div><p id="cd"></p><div id="ck"></div><div id="cb"><div id="cp"></div></div><div id="cg"></div></div>
+<div id="help"><b>W</b> 前へ　<b>Shift+W</b> 全速力　<b>S</b> 止まる・後退<br><b>A / D</b> 左右に曲がる<br><b>マウスを前へ振る</b> 前方に打つ<br><b>左ボタンを押しながら手前へ引く</b> 後方に打つ<br>振る向きを左右に傾けると、打球もその向きへ<br><b>補助「強め」</b> 球の近くでクリックすると自動で振る<br><b>V</b> 視点　<b>F</b> 視線の追従　<b>右ボタン</b> 見回す　<b>P</b> 休止</div></div>
+<main id="menu" class="panel"><h1>ポロ・チャッカー</h1><p>馬を走らせ、球の横を駆け抜けながら打つ。</p>
+<div class="row"><span>遊び方</span><div class="seg two" data-k="mode"><button value="tutorial">チュートリアル</button><button value="match">4対4（一人用）</button><button value="vs">2人対戦（通信）</button><button value="practice">打球の練習</button></div></div>
+<div class="row tt"><span>内容</span><div class="seg" data-k="tut"><button value="basic">基礎編（約2分）</button><button value="tactics">戦術編（約3分）</button></div></div>
+<div class="row mt"><span>試合時間</span><div class="seg" data-k="minutes"><button value="3">3分</button><button value="7">7分（正式）</button></div></div>
+<div class="row mt"><span>NPCの強さ</span><div class="seg" data-k="skill"><button value="easy">やさしい</button><button value="normal">ふつう</button><button value="hard">強い</button></div></div>
+<div class="row as"><span>打球の補助</span><div class="seg" data-k="assist"><button value="high">強め</button><button value="mid">弱め</button><button value="off">なし</button></div></div>
+<button class="big" id="go">馬に乗る</button>
+<div id="vs"><p>あなたと相手が、それぞれのチームの2番に乗ります。残りの3人ずつはNPCです。</p><p id="vn" hidden>この画面はプレビューなので、通信対戦はつながりません。GitHubなどに公開したページで遊んでください。</p><button class="big" id="mk">部屋を作る</button><div id="jo"><label for="code">相手の部屋に入る</label><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4桁の番号"><button id="jn">入る</button></div><p id="verr" role="alert" hidden></p></div>
+<details><summary>操作</summary><dl class="k"><dt>W / S</dt><dd>前へ／止まる・後退</dd><dt>Shift+W</dt><dd>全速力（馬の体力を使う）</dd><dt>A / D</dt><dd>左右に曲がる</dd><dt>マウスを前へ</dt><dd>マレットを振り下ろし、前方へ打つ。速く振るほど強い</dd><dt>左ボタン＋手前へ</dt><dd>後方へ打つ（バックハンド）</dd><dt>斜めに振る</dt><dd>左右へ打ち分ける</dd><dt>クリック</dt><dd>補助「強め」のとき、球の近くでクリックすると自動で振る</dd><dt>右ボタン</dt><dd>見回す</dd><dt>V / F</dt><dd>視点の切替／視線が球を追うか</dd><dt>P</dt><dd>休止</dd></dl></details>
+<details><summary>設定</summary><div class="row"><span>馬の寄せ補助</span><div class="seg" data-k="line"><button value="true">あり</button><button value="false">なし</button></div></div><div class="row mt"><span>反則</span><div class="seg" data-k="fouls"><button value="true">あり</button><button value="false">なし</button></div></div><div class="row"><span>画質</span><div class="seg" data-k="q"><button value="low">軽い</button><button value="mid">標準</button><button value="high">高い</button></div></div><div class="row"><label for="r1">視点の揺れ</label><input id="r1" type="range" min="0" max="1" step=".05" data-k="shake"></div><div class="row"><label for="r2">マウス感度</label><input id="r2" type="range" min=".4" max="2.2" step=".05" data-k="sens"></div><div class="row"><label for="r3">音量</label><input id="r3" type="range" min="0" max="1" step=".05" data-k="vol"></div></details></main>
+<section id="lobby" class="panel"><h2 id="lh"></h2><div id="lg"><p>相手にこの番号を伝えてください。</p><div id="lcode"></div><button class="sub" id="lcopy">招待リンクをコピー</button></div><p id="ls" role="status"></p><button class="big" id="lgo">試合を始める</button><button class="sub" id="lno">やめる</button></section>
+<section id="pause" class="panel"><h2 id="pt">休止中</h2><div class="row"><label for="p1">視点の揺れ</label><input id="p1" type="range" min="0" max="1" step=".05" data-k="shake"></div><div class="row"><label for="p2">マウス感度</label><input id="p2" type="range" min=".4" max="2.2" step=".05" data-k="sens"></div><div class="row"><label for="p3">音量</label><input id="p3" type="range" min="0" max="1" step=".05" data-k="vol"></div><div class="row as"><span>打球の補助</span><div class="seg" data-k="assist"><button value="high">強め</button><button value="mid">弱め</button><button value="off">なし</button></div></div><button class="big" id="resume">続ける</button><button class="sub" id="quit">メニューへ戻る</button></section>
+<section id="tend" class="panel"><h2 id="th"></h2><p id="tp"></p><ul id="tl"></ul><button class="big" id="tnext"></button><button class="sub" id="tagain">もう一度</button><button class="sub" id="tmenu">メニューへ戻る</button></section>
+<section id="end" class="panel"><h2 id="er"></h2><p id="es"></p><dl id="ed"></dl><button class="big" id="again">もう一度</button><button class="sub" id="tomenu">メニューへ戻る</button></section>
+<script type="module">/*JS*/</script></body></html>
